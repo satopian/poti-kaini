@@ -1,5 +1,5 @@
 <?php
-$search_inc_ver = 20261114;
+$search_inc_ver = 20261129;
 //POTI-board plugin search(C)2020-2026 さとぴあ(@satopian)
 //MIT License
 //v7.26.5 lot.20261114
@@ -124,7 +124,7 @@ class processsearch {
 			continue;
 		}
 		[$no,,$name,$email,$sub,$com,$url,,,$ext,$w,$h,$time,,,,,,,$logver] = explode(",", rtrim($line).",,,,,,");
-		if(!isset($oya[$no])||(!$name && !$email && !$url && !$com && !$ext)){
+		if(!isset($oya[$no])||($name === '' && $email === '' && $url === '' && $com === '' && $ext === '')){
 			continue;
 		}
 
