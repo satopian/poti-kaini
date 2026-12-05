@@ -832,7 +832,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 	<div class="pch_download">
 		<A href="{{$pchfile}}" target="_blank" rel="nofollow noopener noreferrer">Download</A><br>
 		<small>Datasize : {{$datasize}} KB</small><br>
-		<a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="javascript:close()">閉じる</a>
+		<a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="#" onclick="window.close();return false;">閉じる</a>
 	</div>
 	@endif
 	<!--動画表示モード ここまで-->

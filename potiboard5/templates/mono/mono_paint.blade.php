@@ -850,7 +850,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 				{{$datasize}} KB
 			</p>
 			<p>
-				<a href="javascript:close()">閉じる</a>
+				<a href="#" onclick="window.close();return false;">閉じる</a>
 			</p>
 		</div>
 		<!-- (========== 動画表示モード ここまで ==========) -->
