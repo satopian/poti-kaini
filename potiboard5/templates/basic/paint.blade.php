@@ -306,6 +306,7 @@ vertical-align: middle;
 		--}}
 		@if($paint_mode)
 		@if($chickenpaint)
+	</header>
 
 		<div id="chickenpaint-parent"></div>
 		<p></p>
@@ -407,7 +408,7 @@ vertical-align: middle;
 					</select>
 				</span>
 				@endif
-				<button class="button" type="button" id="neo-appletfit" onclick="appFit.onClick()">フィット</button>
+				<button class="button" type="button" id="neo-appletfit">フィット</button>
 			</div>
 		</nav>
 	</header>
@@ -681,8 +682,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 						<option>12</option>
 						<option>13</option>
 						<option>14</option>
-					</SELECT><input class="form gradationColorInputText" type="text" name="pst" size="8" onKeyPress="Chenge_()" onChange="Chenge_()">
-					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst" size="8"  onChange="colorPickerChange()" value="#ffffff"><br>
+					</SELECT><input class="form gradationColorInputText" type="text" name="pst" size="8">
+					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst" onChange="colorPickerChange()" value="#ffffff"><br>
 					<SELECT name="p_ed" onChange="GetPalette()">
 						<option>1</option>
 						<option>2</option>
@@ -703,7 +704,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 					<div id="psft"></div>
 				</FORM>
 			</div>
-			<Script>
+			<script>
+				"use strict";
 				if(DynamicColor) PaletteListSetColor();
 			</Script>
 		</div>
@@ -791,6 +793,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 	@if($type_neo)
 	<div class="neo-applet-pch" data-width="{{$w}}" data-height="{{$h}}"></div>
 	<script>
+	"use strict";
 	Neo.params ={
 		pch:{
 		image_width:{{$picw}},
@@ -953,8 +956,9 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 			</ul>
 		</div>
 
-		<script>
-			// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
+<script>
+	"use strict";
+		// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 	document.getElementById('select_post').addEventListener('change', function() {
 		const idx=document.getElementById('select_post').selectedIndex;
 		console.log(idx);
@@ -984,6 +988,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 
 		<!--JavaScriptの実行(クッキーを読込み、フォームに値をセット)-->
 		<script>
+			"use strict";
 			document.addEventListener('DOMContentLoaded',l,false);
 		</script>
 	</div>
@@ -999,6 +1004,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 <script>
 //Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
 //https://paintbbs.sakura.ne.jp/
+"use strict";
 class appletFit{
 	constructor(){
 		this.view = null;
@@ -1010,6 +1016,7 @@ class appletFit{
 		this.neo_origAppW = {{$w}};
 		this.neo_origAppH = {{$h}};
 		this.resizeTicking = false;
+		this.appFitBtn = document.getElementById("neo-appletfit");
 		this.updateWidthHeight();
 		this.hideButton();
 		this.listener();
@@ -1036,14 +1043,13 @@ class appletFit{
 			@endif
 		}
 	}
-	onClick(){
+	handleClick(){
 		this.view = @if($useneo) document.getElementById("neo-pageView"); @else document.paintbbs; @endif
 		if(!this.view){
 			return;
 		}
 		this.isFit = !this.isFit;
-		const btn = document.getElementById("neo-appletfit");
-		btn.textContent = this.isFit ? this.fitLabel.on : this.fitLabel.off;
+		this.appFitBtn.textContent = this.isFit ? this.fitLabel.on : this.fitLabel.off;
 		this.applyFit();
 		@if($useneo)
 		Neo.resizeCanvas();
@@ -1063,13 +1069,14 @@ class appletFit{
 		@if(!$useneo)
 		this.updateWidthHeight();
 		if(this.newWidth<this.neo_origAppW||this.newHeight<this.neo_origAppH){
-			document.getElementById("neo-appletfit").style.display="none";
+			this.appFitBtn.style.display="none";
 		}else{
-			document.getElementById("neo-appletfit").style.display="";
+			this.appFitBtn.style.display="";
 		}
 		@endif
 	}
 	listener(){
+		this.appFitBtn.addEventListener("click", () => this.handleClick());
 		// 画面サイズが変わったとき(フィット中だけ追従)
 		window.addEventListener("resize", () => {
 			this.hideButton();
