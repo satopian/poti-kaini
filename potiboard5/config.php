@@ -403,8 +403,6 @@ define("COMMENT_LIMIT_HIGH", "80");
 define("LANG", "Japanese");
 
 /* ---------- SNSシェア機能詳細設定 ---------- */
-//シェア機能に、Mastodon、Misskeyの各サーバを含める 1:含める 0:含めない  
-define("SWITCH_SNS","1");
 
 // SNS共有の時に一覧で表示するサーバ
 //例 	["表示名","https://example.com (SNSのサーバのurl)"],(最後にカンマが必要です)
