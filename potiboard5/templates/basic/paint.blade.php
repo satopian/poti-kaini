@@ -821,8 +821,6 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 				<param name="speed" value="{{$speed}}">
 				<param name="buffer_progress" value="false">
 				<param name="buffer_canvas" value="false">
-				<param name="neo_enable_zoom_out" value="true">
-				<param name="neo_viewer_buttonswrapper_top" value="true">
 		</applet>
 		@endif
 	</div>
