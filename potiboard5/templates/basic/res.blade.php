@@ -21,9 +21,9 @@
 	{{-- ENDSNS --}}
 	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
 	<link rel="stylesheet" href="{{$skindir}}basic.css?{{$ver}}">
-	<link rel="preload" as="style" href="{{$skindir}}icomoon/style.css" onload="this.rel='stylesheet'">
+	<link rel="stylesheet" href="{{$skindir}}icomoon/style.css">
 	<link rel="preload" as="script" href="lib/{{$jquery}}">
-	<link rel="preload" as="style" href="lib/lightbox/css/lightbox.min.css" onload="this.rel='stylesheet'">
+	<link rel="stylesheet" href="lib/lightbox/css/lightbox.min.css">
 	<link rel="preload" as="script" href="lib/lightbox/js/lightbox.min.js">
 	<link rel="preload" as="script" href="{{$skindir}}js/basic_common.js?{{$ver}}">
 	<link rel="preload" as="script" href="loadcookie.js?{{$ver}}">
@@ -138,6 +138,8 @@
 				<div class="res_button_wrap">
 					@if($form)
 					@if($resname)
+					{{-- コピーボタン --}}
+					<button class="copy_button" id="copy_button">投稿者名をコピー</button>
 					<script>
 						const add_to_com = ()=> {
 						const textField = document.getElementById("p_input_com");
@@ -153,28 +155,17 @@
 						textField.setSelectionRange(newCursorPosition, newCursorPosition);						// テキストフィールドにフォーカスを設定
 						textField.focus();
 					}
+					document.getElementById("copy_button").addEventListener("click", () => add_to_com());
 					</script>
-
-					{{-- コピーボタン --}}
-					<button class="copy_button" onclick="add_to_com()">投稿者名をコピー</button>
 					@endif
 					@endif
 
 					@if($sharebutton)
 					{{-- シェアボタン --}}
 					<span class="share_button">
-						@if($switch_sns)
-						<a href="{{$self}}?mode=set_share_server&encoded_t={{$ress[0]['encoded_t']}}&amp;encoded_u={{$ress[0]['encoded_u']}}"
-							onclick="open_sns_server_window(event,{{$sns_window_width}},{{$sns_window_height}})"><span
+						<a href="#" data-shareurl="{{$self}}?mode=set_share_server&encoded_t={{$ress[0]['encoded_t']}}&amp;encoded_u={{$ress[0]['encoded_u']}}" data-width="{{$sns_window_width}}" data-height="{{$sns_window_height}})"><span
 								class="icon-share-from-square-solid"></span>
 							SNSで共有する</a>
-						@else
-						<a target="_blank"
-							href="https://twitter.com/intent/tweet?text={{$ress[0]['encoded_t']}}&url={{$ress[0]['encoded_u']}}"><span
-								class="icon-twitter"></span>Tweet</a>
-						<a target="_blank" class="fb btn" href="http://www.facebook.com/share.php?u={{$ress[0]['encoded_u']}}"><span
-								class="icon-facebook2"></span>Share</a>
-						@endif
 					</span>
 					@endif
 

@@ -386,19 +386,14 @@ vertical-align: middle;
 		<nav>
 			<div style="max-width:calc({{$w}}px + 176px);min-width:max-content" id="self2"> [<a href="{{$self2}}">もどる</a>]
 				@if($useneo)
-				<span class="nts_radiowrap">ツールを
-					<input type="radio" name="1" id="1" onclick="Neo.setToolSide(true)" class="nts_radio"><label class="ntslabel"
+				<span class="nts_radiowrap" id="neo-tool-side">ツールを
+					<input type="radio" name="1" id="1" data-value="true" class="nts_radio"><label class="ntslabel"
 						for="1">左へ</label>
-					<input type="radio" name="1" id="2" onclick="Neo.setToolSide(false)" checked="checked"
+					<input type="radio" name="1" id="2" data-value="false"  checked="checked"
 						class="nts_radio"><label class="ntslabel" for="2">右へ</label>
 				</span>
-				<script>
-				document.addEventListener("DOMContentLoaded", (e) => {
-						Neo.setStabilizeLevel(1);//0-5の範囲で手ぶれ補正の初期値を設定する
-					});
-				</script>
 				<span class="nts_radiowrap"><span class="stabilizer_label">手ぶれ補正</span>
-					<select onchange="Neo.setStabilizeLevel(this.value)">
+					<select id="stabilize-level">
 						<option value="0">0</option>
 						<option value="1" selected>1</option>
 						<option value="2">2</option>
@@ -574,8 +569,8 @@ Neo.params ={
 		<div class="palette_wrap">
 			<div class="palette">
 				<FORM name="Palette">
-					<span class="palette_desc">PALETTE</span> <INPUT type="button" VALUE="一時保存" OnClick="PaletteSave()"><br>
-					<select name="select" size="{{$palsize}}" onChange="setPalette()" class="palette_select">
+					<span class="palette_desc">PALETTE</span> <INPUT type="button" VALUE="一時保存" data-dn-palette-click="PaletteSave"><br>
+					<select name="select" size="{{$palsize}}" data-dn-palette-change="setPalette" class="palette_select">
 						<option>一時保存パレット</option>
 						@if($dynp)
 						@foreach ($dynp as $p)
@@ -588,12 +583,12 @@ Neo.params ={
 						@else
 
 					</select><br>
-					<INPUT type="button" VALUE="作成" OnClick="PaletteNew()">
-					<INPUT type="button" VALUE="変更" OnClick="PaletteRenew()">
-					<INPUT type="button" VALUE="削除" OnClick="PaletteDel()"><br>
-					<INPUT type="button" VALUE="明＋" OnClick="P_Effect(10)">
-					<INPUT type="button" VALUE="明－" OnClick="P_Effect(-10)">
-					<INPUT type="button" VALUE="反転" OnClick="P_Effect(255)">
+					<INPUT type="button" VALUE="作成" data-dn-palette-click="PaletteNew">
+					<INPUT type="button" VALUE="変更" data-dn-palette-click="PaletteRenew">
+					<INPUT type="button" VALUE="削除" data-dn-palette-click="PaletteDel"><br>
+					<INPUT type="button" VALUE="明＋" data-dn-palette-click="P_Effect" data-dn-palette-arg="10">
+					<INPUT type="button" VALUE="明－" data-dn-palette-click="P_Effect" data-dn-palette-arg="-10">
+					<INPUT type="button" VALUE="反転" data-dn-palette-click="P_Effect" data-dn-palette-arg="255">
 					<hr class="palette_hr">
 @if($useneo)
 <div id="pickr-container"></div>
@@ -658,16 +653,16 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 						<option value="1">現在</option>
 						<option value="2">追加</option>
 					</SELECT><br>
-					<INPUT name="m_g" type="button" VALUE="取得" OnClick="PaletteMatrixGet()">
-					<INPUT name="m_s" type="button" VALUE="セット" OnClick="PalleteMatrixSet()">
-					<INPUT name="m_h" type="button" VALUE=" ? " OnClick="PalleteMatrixHelp()"><br>
-					<TEXTAREA rows="1" name="setr" cols="13" onMouseOver="this.select()"></TEXTAREA><br>
+					<INPUT name="m_g" type="button" VALUE="取得" data-dn-palette-click="PaletteMatrixGet">
+					<INPUT name="m_s" type="button" VALUE="セット" data-dn-palette-click="PalleteMatrixSet">
+					<INPUT name="m_h" type="button" VALUE=" ? " data-dn-palette-click="PalleteMatrixHelp"><br>
+					<TEXTAREA rows="1" name="setr" cols="13" data-dn-palette-mouseover="selectText"></TEXTAREA><br>
 				</FORM>
 			</div>
 			<div class="palette_gradation">
 				<FORM name="grad">
-					<label class="palette_desc checkbox"><INPUT type="checkbox" name="view">GRADATION</label> <INPUT type="button" VALUE=" OK " OnClick="ChengeGrad()"><br>
-					<SELECT name="p_st" onChange="GetPalette()">
+					<label class="palette_desc checkbox"><INPUT type="checkbox" name="view">GRADATION</label> <INPUT type="button" VALUE=" OK " data-dn-palette-click="ChengeGrad"><br>
+					<SELECT name="p_st" data-dn-palette-change="GetPalette">
 						<option>1</option>
 						<option>2</option>
 						<option>3</option>
@@ -683,8 +678,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 						<option>13</option>
 						<option>14</option>
 					</SELECT><input class="form gradationColorInputText" type="text" name="pst" size="8">
-					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst" onChange="colorPickerChange()" value="#ffffff"><br>
-					<SELECT name="p_ed" onChange="GetPalette()">
+					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPst" data-dn-palette-change="colorPickerChange" value="#ffffff"><br>
+					<SELECT name="p_ed" data-dn-palette-change="GetPalette">
 						<option>1</option>
 						<option>2</option>
 						<option>3</option>
@@ -699,15 +694,15 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 						<option selected>12</option>
 						<option>13</option>
 						<option>14</option>
-					</SELECT><input class="form gradationColorInputText" type="text" name="ped" size="8" onKeyPress="Chenge_()" onChange="Chenge_()">
-					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPed" size="8"  onChange="colorPickerChange()" value="#ffffff">
+					</SELECT><input class="form gradationColorInputText" type="text" name="ped" size="8">
+					<input class="gradationColorInputColorPicker" type="color" name="colorPickerPed" data-dn-palette-change="colorPickerChange" value="#ffffff">
 					<div id="psft"></div>
 				</FORM>
 			</div>
 			<script>
 				"use strict";
 				if(DynamicColor) PaletteListSetColor();
-			</Script>
+		</script>
 		</div>
 	</div>
 	<!--動的パレット制御関連 ここまで-->
@@ -834,7 +829,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 	<div class="pch_download">
 		<A href="{{$pchfile}}" target="_blank" rel="nofollow noopener noreferrer">Download</A><br>
 		<small>Datasize : {{$datasize}} KB</small><br>
-		<a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="#" onclick="window.close();return false;">閉じる</a>
+		<a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="#" data-action="close">閉じる</a>
 	</div>
 	@endif
 	<!--動画表示モード ここまで-->
@@ -1076,7 +1071,12 @@ class appletFit{
 		@endif
 	}
 	listener(){
+		if (!this.appFitBtn) {
+			console.warn("#neo-appletfit not found. The fit button is disabled.");
+			return;
+		}
 		this.appFitBtn.addEventListener("click", () => this.handleClick());
+
 		// 画面サイズが変わったとき(フィット中だけ追従)
 		window.addEventListener("resize", () => {
 			this.hideButton();
@@ -1092,7 +1092,63 @@ class appletFit{
 		});
 	}
 }
-const appFit=new appletFit();
+if (document.getElementById("neo-appletfit")) {
+	new appletFit();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+	const neo_toolSide = document.getElementById('neo-tool-side');
+		if(neo_toolSide){
+			neo_toolSide.addEventListener('change', (e) => {
+				if(!e.target)return
+				if(e.target instanceof HTMLInputElement){
+					if(e.target.dataset?.value){
+						Neo.setToolSide(e.target.dataset.value === 'true');
+					}
+				}
+			});
+		}
+		@if($useneo)
+		/** 0-5の範囲で手ぶれ補正の初期値を設定する*/
+		Neo.setStabilizeLevel(1);
+		/** 手ぶれ補正のレベルを設定*/
+		const neo_stabilizeLevel = document.getElementById('stabilize-level');
+		if(neo_stabilizeLevel){
+			neo_stabilizeLevel.addEventListener('input', (e) => {
+				Neo.setStabilizeLevel(e.target.value);
+			});
+		}
+		@endif
+});
+
+@if($paint_mode && !$chickenpaint)
+/**
+ *  動的パレット(Dynamic Palette)の操作を属性で受ける。値は対応表にあるものだけ実行する
+ */
+const dnPaletteClick = {
+  PaletteSave, PaletteNew, PaletteRenew, PaletteDel,
+  PaletteMatrixGet, PalleteMatrixSet, PalleteMatrixHelp, ChengeGrad,
+  P_Effect: (el) => P_Effect(Number(el.dataset.dnPaletteArg)),
+};
+const dnPaletteChange = { setPalette, GetPalette, colorPickerChange };
+const dnPaletteMouseover = { selectText: (el) => el.select() };
+
+const dnPaletteListen = (form, type, attr, table) => {
+  form.addEventListener(type, (e) => {
+    const el = e.target instanceof Element ? e.target.closest(`[${attr}]`) : null;
+    if (el instanceof HTMLElement) table[el.getAttribute(attr)]?.(el);
+  });
+};
+
+for (const name of ["Palette", "grad"]) {
+  const form = document.forms.namedItem(name);
+  if (!form) continue;
+  dnPaletteListen(form, "click", "data-dn-palette-click", dnPaletteClick);
+  dnPaletteListen(form, "change", "data-dn-palette-change", dnPaletteChange);
+  dnPaletteListen(form, "mouseover", "data-dn-palette-mouseover", dnPaletteMouseover);
+}
+@endif
 </script>
 @endif
 </body>
