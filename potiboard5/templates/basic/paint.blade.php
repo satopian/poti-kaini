@@ -548,7 +548,6 @@ Neo.params ={
 							<param name="url_exit" value="{{$self}}?res={{$oyano}}&amp;resid={{$no}}">
 							@else
 						<param name="url_exit" value="{{$self}}?mode=piccom&amp;stime={{$stime}}">
-						
 						@endif
 						@if($anime)
 						<param name="thumbnail_type" value="animation">
@@ -829,6 +828,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 		<small>Datasize : {{$datasize}} KB</small><br>
 		<a href="{{$self}}?res={{$oyano}}#{{$no}}">{{$title}}</a> / <a href="#" data-action="close">閉じる</a>
 	</div>
+	<script src="lib/{{$jquery}}"></script>
+	<script src="{{$skindir}}js/basic_common.js?{{$ver}}"></script>
 	@endif
 	<!--動画表示モード ここまで-->
 	{{--
@@ -923,7 +924,8 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 					@if($use_klecks)<option value="klecks">Klecks</option>@endif
 				</select>
 				@endif
-				@if($app_to_use)
+{{-- 選択メニューを出さない時に起動するアプリ --}}
+			@if($app_to_use)
 				<input type="hidden" name="shi" value="{{$app_to_use}}">
 				@endif
 
@@ -954,7 +956,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 		// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 	document.getElementById('select_post').addEventListener('change', function() {
 		const idx=document.getElementById('select_post').selectedIndex;
-		console.log(idx);
+		// console.log(idx);
 		const cont_paint_same_thread=document.getElementById('span_cont_paint_same_thread');
 		const cont_pass=document.getElementById('span_cont_pass');
 		if(idx === 1){
@@ -990,10 +992,10 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 	@endif
 	<!--コンティニューモード ここまで-->
 	<footer>
-	{{--著作権表示 削除しないでください--> --}}
+	{{--著作権表示 削除しないでください--}}
 		@include('parts.copyright')
 	</footer>
-@if(!$chickenpaint)
+@if($paint_mode && !$chickenpaint)
 <script>
 //Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
 //https://paintbbs.sakura.ne.jp/
@@ -1094,6 +1096,7 @@ if (document.getElementById("neo-appletfit")) {
 	new appletFit();
 }
 
+@if($useneo)
 document.addEventListener('DOMContentLoaded',()=>{
 
 	const neo_toolSide = document.getElementById('neo-tool-side');
@@ -1107,7 +1110,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 				}
 			});
 		}
-		@if($useneo)
 		/** 0-5の範囲で手ぶれ補正の初期値を設定する*/
 		Neo.setStabilizeLevel(1);
 		/** 手ぶれ補正のレベルを設定*/
@@ -1117,10 +1119,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 				Neo.setStabilizeLevel(e.target.value);
 			});
 		}
-		@endif
 });
+@endif
 
-@if($paint_mode && !$chickenpaint)
 /**
  *  動的パレット(Dynamic Palette)の操作を属性で受ける。値は対応表にあるものだけ実行する
  */
@@ -1146,7 +1147,6 @@ for (const name of ["Palette", "grad"]) {
   dnPaletteListen(form, "change", "data-dn-palette-change", dnPaletteChange);
   dnPaletteListen(form, "mouseover", "data-dn-palette-mouseover", dnPaletteMouseover);
 }
-@endif
 </script>
 @endif
 </body>

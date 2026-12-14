@@ -35,8 +35,6 @@
 	</style>
 
 	@include('parts.style-switcher')
-	<link rel="preload" as="script" href="lib/{{$jquery}}">
-	<link rel="preload" as="script" href="{{$skindir}}js/mono_common.js?{{$ver}}">
 	{{-- アプレットの幅がmax-widthを超える時はmax-widthにアプレット+パレットの幅を設定する --}}
 
 	@isset($w)
@@ -850,7 +848,6 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 		@if($continue_mode)
 		<!-- (========== CONTINUE MODE(コンティニューモード) start ==========) -->
 		<section>
-
 			<script src="loadcookie.js?{{$ver}}"></script>
 			<div class="thread">
 				<figure>
@@ -895,7 +892,6 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 								checked="checked"><label for="cont_paint_same_thread">同じスレッドに投稿する</label>
 						</span>
 						<br>
-
 						@if($select_app)
 						<select name="shi">
 							@if($use_neo)<option value="neo">PaintBBS NEO</option>@endif
@@ -938,7 +934,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 			// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 				document.getElementById('select_post').addEventListener('change', function() {
 					const idx=document.getElementById('select_post').selectedIndex;
-					console.log(idx);
+					// console.log(idx);
 					const cont_paint_same_thread=document.getElementById('span_cont_paint_same_thread');
 					const cont_pass=document.getElementById('span_cont_pass');
 					if(idx === 1){
@@ -971,11 +967,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 		@include('parts.mono_copyright')
 
 	</footer>
-	@if(!$chickenpaint)
-	<script src="lib/{{$jquery}}"></script>
-	<script src="{{$skindir}}js/mono_common.js?{{$ver}}"></script>
-	@endif
-@if(!$chickenpaint)
+@if($paint_mode && !$chickenpaint)
 <script>
 "use strict";
 //Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
@@ -1081,6 +1073,7 @@ if (document.getElementById("neo-appletfit")) {
 	const appFit = new appletFit();
 }
 
+@if($useneo)
 document.addEventListener('DOMContentLoaded',()=>{
 
 	const neo_toolSide = document.getElementById('neo-tool-side');
@@ -1094,7 +1087,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 				}
 			});
 		}
-		@if($useneo)
 		/** 0-5の範囲で手ぶれ補正の初期値を設定する*/
 		Neo.setStabilizeLevel(1);
 		/** 手ぶれ補正のレベルを設定*/
@@ -1104,10 +1096,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 				Neo.setStabilizeLevel(e.target.value);
 			});
 		}
-		@endif
-});
+	});
+	@endif
 
-@if($paint_mode && !$chickenpaint)
 /**
  *  動的パレット(Dynamic Palette)の操作を属性で受ける。値は対応表にあるものだけ実行する
  */
@@ -1133,8 +1124,11 @@ for (const name of ["Palette", "grad"]) {
   dnPaletteListen(form, "change", "data-dn-palette-change", dnPaletteChange);
   dnPaletteListen(form, "mouseover", "data-dn-palette-mouseover", dnPaletteMouseover);
 }
-@endif
 </script>
+@endif
+@if(!$chickenpaint)
+<script src="lib/{{$jquery}}"></script>
+<script src="{{$skindir}}js/mono_common.js?{{$ver}}"></script>
 @endif
 </body>
 </html>

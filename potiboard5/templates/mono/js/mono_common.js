@@ -85,16 +85,14 @@ if (select_mystyle instanceof HTMLSelectElement) {
 /**
  * セレクトメニューでCSSをセットする
  */
-document.addEventListener("DOMContentLoaded", () => {
-  if (select_mystyle instanceof HTMLFormElement) {
-    select_mystyle.addEventListener("change", (e) => {
-      const target = e.target;
-      if (target instanceof HTMLSelectElement) {
-        SetCss(target);
-      }
-    });
-  }
-});
+if (select_mystyle instanceof HTMLSelectElement) {
+  select_mystyle.addEventListener("change", (e) => {
+    const target = e.target;
+    if (target instanceof HTMLSelectElement) {
+      SetCss(target);
+    }
+  });
+}
 
 /**
  * data-action属性を持つ要素のクリックイベントを処理する
