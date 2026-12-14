@@ -73,7 +73,7 @@
 			@if($form)
 			<p class="resm">
 				レス送信モード
-				@if($resname)
+				@if($resname !== "")
 					{{-- コピーボタン --}}
 					<button class="copy_button" id="copy_button">投稿者名をコピー</button>
 					<script>
