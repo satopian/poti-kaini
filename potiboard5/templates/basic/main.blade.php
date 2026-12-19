@@ -44,7 +44,7 @@
 					@if ($for_new_post)
 					[<a href="{{$self}}" data-submit-link data-mode="newpost"><span class="menu_none">新規</span>投稿</a>]
 					@endif
-					[<a href="{{$self}}" data-submit-link data-mode="newpost">未<span class="menu_none">投稿画像</span></a>]
+					[<a href="{{$self}}" data-submit-link data-mode="piccom">未<span class="menu_none">投稿画像</span></a>]
 					@if($use_admin_link)[<a href="{{$self}}" class="js_admin_in_link">管<span class="menu_none">理用</span></a>]@endif
 					<a href="#bottom">▽</a>
 			{{-- 
