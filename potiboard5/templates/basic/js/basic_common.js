@@ -30,6 +30,16 @@ const isAutomaticBrowser = () => {
   return false;
 };
 
+/**
+ * @description Cookieを設定する
+ * @param {string} key
+ * @param {string} val
+ * @returns {void}
+ */
+const SetCookie = (key, val) => {
+  document.cookie = key + "=" + encodeURIComponent(val) + ";max-age=31536000;";
+};
+
 addEventListener("DOMContentLoaded", () => {
   //URLクエリからresidを取得して指定idへページ内を移動
   const urlParams = new URLSearchParams(window.location.search);
@@ -221,55 +231,44 @@ document.querySelectorAll("[data-submit-link]").forEach((data_submit_link) => {
     form.submit();
     document.body.removeChild(form);
   });
-
-  /**
-   * @description Cookieを設定する
-   * @param {string} key
-   * @param {string} val
-   * @returns {void}
-   */
-  const SetCookie = (key, val) => {
-    document.cookie =
-      key + "=" + encodeURIComponent(val) + ";max-age=31536000;";
-  };
-
-  /**
-   * @description スマホの時はPC用のメニューを非表示
-   */
-  if (navigator.maxTouchPoints && screen.width < 600) {
-    const for_mobile = document.getElementById("for_mobile");
-    if (for_mobile) {
-      for_mobile.textContent = ".for_pc{display: none;}";
-    }
-  }
-
-  /**
-   * 動画保存するアプリと保存しないアプリの時の表示切り替え
-   * @param {boolean} usePlayback
-   * @returns {void}
-   */
-  const toggleHideAnimation = (usePlayback) => {
-    const save_playback = document.getElementById("save_playback");
-    if (save_playback) {
-      save_playback.style.display = usePlayback ? "inline-block" : "none";
-    }
-  };
-  const select_app = document.getElementById("select_app");
-  /**
-   * @description セレクトメニューの変更イベント
-   */
-  if (select_app instanceof HTMLSelectElement) {
-    const usePlaybackApps = ["neo", "tegaki", "1", "2"];
-
-    select_app.addEventListener("change", (e) => {
-      if (!(e.target instanceof HTMLSelectElement)) return;
-      toggleHideAnimation(usePlaybackApps.includes(e.target.value));
-    });
-
-    // 初期値の設定を反映
-    toggleHideAnimation(usePlaybackApps.includes(select_app.value));
-  }
 });
+
+/**
+ * @description スマホの時はPC用のメニューを非表示
+ */
+if (navigator.maxTouchPoints && screen.width < 600) {
+  const for_mobile = document.getElementById("for_mobile");
+  if (for_mobile) {
+    for_mobile.textContent = ".for_pc{display: none;}";
+  }
+}
+
+/**
+ * 動画保存するアプリと保存しないアプリの時の表示切り替え
+ * @param {boolean} usePlayback
+ * @returns {void}
+ */
+const toggleHideAnimation = (usePlayback) => {
+  const save_playback = document.getElementById("save_playback");
+  if (save_playback) {
+    save_playback.style.display = usePlayback ? "inline-block" : "none";
+  }
+};
+const select_app = document.getElementById("select_app");
+/**
+ * @description セレクトメニューの変更イベント
+ */
+if (select_app instanceof HTMLSelectElement) {
+  const usePlaybackApps = ["neo", "tegaki", "1", "2"];
+
+  select_app.addEventListener("change", (e) => {
+    if (!(e.target instanceof HTMLSelectElement)) return;
+    toggleHideAnimation(usePlaybackApps.includes(e.target.value));
+  });
+
+  // 初期値の設定を反映
+  toggleHideAnimation(usePlaybackApps.includes(select_app.value));
+}
 
 /**
  * data-action属性を持つ要素のクリックイベントを処理する

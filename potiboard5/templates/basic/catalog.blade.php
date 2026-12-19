@@ -87,7 +87,7 @@
 		</footer>
 	</div>
 	<script src="loadcookie.js?{{$ver}}"></script>
-	<script>
+	<script nonce={{$nonce}}>
 		document.addEventListener('DOMContentLoaded',l,false);
 	</script>
 	<div id="bottom"></div>

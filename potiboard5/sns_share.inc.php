@@ -34,6 +34,7 @@ class sns_share
 		$dat['sns_server_radio_cookie'] = (string)filter_input_data('COOKIE', "sns_server_radio_cookie");
 		$dat['sns_server_direct_input_cookie'] = (string)filter_input_data('COOKIE', "sns_server_direct_input_cookie");
 
+		$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
 		//HTML出力
 		htmloutput(SET_SHARE_SERVER, $dat);
 	}
