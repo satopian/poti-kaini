@@ -42,9 +42,9 @@
 					[<a href="{{$home}}" target="_top">ホーム</a>]
 					[<a href="{{$self}}?mode=catalog">カタログ</a>]
 					@if ($for_new_post)
-					[<a href="{{$self}}?mode=newpost"><span class="menu_none">新規</span>投稿</a>]
+					[<a href="{{$self}}" data-submit-link data-mode="newpost"><span class="menu_none">新規</span>投稿</a>]
 					@endif
-					[<a href="{{$self}}?mode=piccom">未<span class="menu_none">投稿画像</span></a>]
+					[<a href="{{$self}}" data-submit-link data-mode="newpost">未<span class="menu_none">投稿画像</span></a>]
 					@if($use_admin_link)[<a href="{{$self}}" class="js_admin_in_link">管<span class="menu_none">理用</span></a>]@endif
 					<a href="#bottom">▽</a>
 			{{-- 
@@ -128,11 +128,9 @@
 			@if($res['thumb'])<span class="article_info_desc">- サムネイル表示中 -</span>@endif
 			@if($res['src']&&($res['continue']||$res['pch']))
 			<div class="article_img_info">
-				@if($res['continue'])<span class="article_info_continue">☆<a
-						href="{{$self}}?mode=continue&no={{$res['continue']}}&resno={{$ress[0]['no']}}">続きを描く</a></span>@endif
+				@if($res['continue'])<span class="article_info_continue">☆<a href="{{$self}}" data-submit-link data-mode="continue" data-resno="{{$ress[0]['no']}}" data-no="{{$res['continue']}}">続きを描く</a></span>@endif
 				@if($res['spch'])<span class="for_pc">@endif @if($res['pch'])@if($res['continue'])| @endif<span
-						class="article_info_animation">☆<a href="{{$self}}?mode=openpch&pch={{$res['pch']}}&resno={{$ress[0]['no']}}&no={{$res['no']}}"
-							target="_blank" rel="opener">動画</a></span>@endif @if($res['spch'])</span>@endif
+						class="article_info_animation">☆<a href="{{$self}}" data-submit-link data-mode="openpch" data-pch="{{$res['pch']}}" data-resno="{{$ress[0]['no']}}" data-no="{{$res['no']}}" data-target="_blank">動画</a></span>@endif @if($res['spch'])</span>@endif
 			</div>
 			@endif			
 		</div>

@@ -29,11 +29,11 @@
 			<nav class="menu">
 				<a href="{{$self2}}">[トップ]</a>
 				@if($for_new_post)
-				<a href="{{$self}}?mode=newpost">[投稿]</a>
+				<a href="{{$self}}" data-submit-link data-mode="newpost">[投稿]</a>
 				@endif
 				[カタログ]
 				<a href="{{$self}}">[通常モード]</a>
-				<a href="{{$self}}?mode=piccom">[投稿途中の絵]</a>
+				<a href="{{$self}}" data-submit-link data-mode="piccom">[投稿途中の絵]</a>
 				<a href="#footer" title="一番下へ">[↓]</a>
 			</nav>
 			<hr>

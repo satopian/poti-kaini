@@ -61,11 +61,11 @@
 			<nav class="menu">
 				<a href="{{$self2}}">[トップ]</a>
 				@if($for_new_post)
-				<a href="{{$self}}?mode=newpost">[投稿]</a>
+				<a href="{{$self}}" data-submit-link data-mode="newpost">[投稿]</a>
 				@endif
 				<a href="{{$self}}?mode=catalog">[カタログ]</a>
 				[通常モード]
-				<a href="{{$self}}?mode=piccom">[投稿途中の絵]</a>
+				<a href="{{$self}}" data-submit-link data-mode="piccom">[投稿途中の絵]</a>
 				<a href="#footer" title="一番下へ">[↓]</a>
 			</nav>
 			<hr>
@@ -254,10 +254,8 @@
 						@if($res['tool'])<span class="article_info_desc">Tool :
 						{{$res['tool']}}</span>@endif
 						<br>
-						@if($res['continue']) ●<a
-							href="{{$self}}?mode=continue&amp;no={{$res['continue']}}&amp;resno={{$ress[0]['no']}}">続きを描く</a>@endif
-						@if($res['spch'])<span class="for_pc">@endif @if($res['pch']) ●<a
-								href="{{$self}}?mode=openpch&amp;pch={{$res['pch']}}&amp;resno={{$ress[0]['no']}}&amp;no={{$res['no']}}" target="_blank" rel="opener">動画</a>@endif
+						@if($res['continue']) ●<a href="{{$self}}" data-submit-link data-mode="continue" data-resno="{{$ress[0]['no']}}" data-no="{{$res['continue']}}">続きを描く</a>@endif
+						@if($res['spch'])<span class="for_pc">@endif @if($res['pch']) ●<a href="{{$self}}" data-submit-link data-mode="openpch" data-pch="{{$res['pch']}}" data-resno="{{$ress[0]['no']}}" data-no="{{$res['no']}}" data-target="_blank">動画</a>@endif
 							@if($res['spch'])</span>@endif
 					</div>
 					<figure @if($res['w']>=750) style="float:none;margin-right:0"@endif>
