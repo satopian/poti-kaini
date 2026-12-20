@@ -208,7 +208,7 @@
 		</footer>
 	</div>
 	<script src="loadcookie.js?{{$ver}}"></script>
-	<script nonce="{{$csp_nonce}}">
+	<script>
 		document.addEventListener('DOMContentLoaded',()=>l(),false);
 	</script>
 	<div id="bottom"></div>

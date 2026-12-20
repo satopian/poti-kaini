@@ -926,11 +926,11 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 
 				</div>
 			</div>
-			<script>
+			<script nonce="{{$csp_nonce}}">
 				document.addEventListener('DOMContentLoaded',()=>l(),false);
 			</script>
 		</section>
-		<script>
+		<script nonce="{{$csp_nonce}}">
 			// 新規投稿時にのみ、同じスレッドに投稿するボタンを表示
 				document.getElementById('select_post').addEventListener('change', function() {
 					const idx=document.getElementById('select_post').selectedIndex;
