@@ -17,7 +17,7 @@ XSS（クロスサイトスクリプティング）で不正なスクリプト�
 ```php
 //CSP nonceを使用してインラインのJavascriptの実行を制限する
 // する:1 しない: 0
-define("USE_CSPNONCE", "1"); 
+define("USE_CSP_NONCE", "1"); 
 ```
 に設定して、CSP nonceを有効にする時は以下のようにテンプレートを記述する必要があります。  
 

@@ -522,7 +522,7 @@ define("REJECT_WITHOUT_JAVASCRIPT", "1");
 //CSP nonceを使用してインラインのJavascriptの実行を制限する
 // する:1 しない: 0
 
-define("USE_CSPNONCE", "0"); 
+define("USE_CSP_NONCE", "0"); 
 
 // 注意:安全性を高めるための設定ですが、する:1 に設定するとテンプレートのJavascriptが動作しなくなる可能性があります。
 // またCDNやGoogle Analyticsなど外部サイトのJavascriptを使用する場合は以下の設定でそのドメインを許可する必要があります。
