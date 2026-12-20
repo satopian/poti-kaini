@@ -259,8 +259,8 @@
 		@endif
 		<!--新規投稿のみクッキーを読込み-->
 		@if($regist)
-		<script>
-			document.addEventListener('DOMContentLoaded',l,false);
+		<script nonce="{{$csp_nonce}}">
+			document.addEventListener('DOMContentLoaded',()=>l(),false);
 		</script>
 		@endif
 		@endif
@@ -425,7 +425,7 @@
 			<p>【 画像データ合計 : <b>{{$all}}</b> KB 】</p>
 		</div>
 		
-		<script>
+		<script nonce="{{$csp_nonce}}">
 		/**
 		 * 管理モード(削除): リンクのクリックで所属フォームを送信する。
 		 * 対象: 記事番号(編集画面へ)、ページ送り。

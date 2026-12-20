@@ -88,7 +88,7 @@
 	</div>
 	<script src="loadcookie.js?{{$ver}}"></script>
 	<script nonce={{$nonce}}>
-		document.addEventListener('DOMContentLoaded',l,false);
+		document.addEventListener('DOMContentLoaded',()=>l(),false);
 	</script>
 	<div id="bottom"></div>
 	<div id="page_top"><a href="#" class="icon-angles-up-solid"></a></div>

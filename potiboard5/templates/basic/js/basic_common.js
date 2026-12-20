@@ -143,7 +143,6 @@ addEventListener("DOMContentLoaded", () => {
    */
   document.querySelectorAll(".js_admin_in_link").forEach((js_admin_in_link) => {
     js_admin_in_link.addEventListener("click", (e) => {
-      //ブラウザ自動化ツールを拒絶
       // 自動化ツールによる自動送信を拒否する
       if (isAutomaticBrowser()) {
         alert(en ? "The post has been rejected." : "拒絶されました。");

@@ -927,7 +927,7 @@ document.addEventListener("neo:fullscreenchange", (e) => {
 				</div>
 			</div>
 			<script>
-				document.addEventListener('DOMContentLoaded',l,false);
+				document.addEventListener('DOMContentLoaded',()=>l(),false);
 			</script>
 		</section>
 		<script>

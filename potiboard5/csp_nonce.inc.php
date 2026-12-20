@@ -1,8 +1,8 @@
 <?php
 //Petit Note (c)さとぴあ @satopian 2021-2026 MIT License
 //https://paintbbs.sakura.ne.jp/
-$csp_noce_inc_ver = 20261219;
-class CSP_Noce
+$csp_nonce_inc_ver = 20261220;
+class CSP_Nonce
 {
 	var bool $use_csp_nonce;
 	var array $csp_allow_hosts;
@@ -50,7 +50,7 @@ class CSP_Noce
 		// 許可リスト部分(形式が正しいものだけ)
 		// ドメイン名末尾の`/`は自動的に除去される
 		$allow_sources_array = [];
-		foreach ($csp_allow_hosts ?? [] as $host) {
+		foreach ($this->csp_allow_hosts as $host) {
 			$host = rtrim(trim((string)$host), '/');
 			if ($this->is_valid_csp_host($host)) {
 				$allow_sources_array[] = $host;

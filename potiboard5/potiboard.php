@@ -4,8 +4,8 @@
 // POTI-board EVO
 // バージョン :
 
-const POTI_VER = 'v8.01.2';
-const POTI_LOT = 'lot.20261219';
+const POTI_VER = 'v8.01.3';
+const POTI_LOT = 'lot.20261220';
 
 /*
   (C) 2018-2026 POTI改 POTI-board redevelopment team
@@ -114,13 +114,13 @@ if(!isset($thumbnail_gd_ver)|| $thumbnail_gd_ver < 20260701){
 //CSPnonce Class
 check_file(__DIR__.'/csp_nonce.inc.php');
 require_once(__DIR__.'/csp_nonce.inc.php');
-if(!isset($csp_noce_inc_ver) || $csp_noce_inc_ver < 20261219){
+if(!isset($csp_nonce_inc_ver) || $csp_nonce_inc_ver < 20261219){
 	die($en ? "Please update csp_nonce.inc.php" : "csp_nonce.inc.phpを更新してください。");
 }
 //SNS共有Class
 check_file(__DIR__.'/sns_share.inc.php');
 require_once(__DIR__.'/sns_share.inc.php');
-if(!isset($sns_share_inc_ver) || $sns_share_inc_ver < 20260806){
+if(!isset($sns_share_inc_ver) || $sns_share_inc_ver < 20261219){
 	die($en ? "Please update sns_share.inc.php" : "sns_share.inc.phpを更新してください。");
 }
 //検索Class
@@ -291,7 +291,7 @@ if(X_FRAME_OPTIONS_DENY){
 /**
  * コンテンツセキュリティポリシーnonce
  */
-$csp_nonce = new CSP_Noce();
+$csp_nonce = new CSP_Nonce();
 
 //POSTから変数を取得
 
@@ -950,7 +950,7 @@ function res(): void {
 	//フォームの表示時刻をセット
 	set_form_display_time();
 
-	$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(RESFILE,$dat);
 }
@@ -1009,7 +1009,7 @@ function error(?string $mes,?string $dest=''): void {
 
 	$dat['mes'] = nl2br(h($mes));
 
-	$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(OTHERFILE,$dat);
 	exit();
@@ -1739,7 +1739,7 @@ function admindel(string $pass): void {
 		closeFile($fp);
 	}
 
-	$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(OTHERFILE,$dat);
 }
@@ -2317,7 +2317,7 @@ function paintcom(): void {
 	//フォームの表示時刻をセット
 	set_form_display_time();
 
-	$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(OTHERFILE,$dat);
 }
@@ -2549,7 +2549,7 @@ function incontinue(): void {
 	//フォームの表示時刻をセット
 	set_form_display_time();
 
-	$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(PAINTFILE,$dat);
 }
@@ -2731,7 +2731,7 @@ function editform(): void {
 		if(!$fcolor) $dat['fctable'][0]['chk'] = true; //値が無い場合、先頭にチェック
 	}
 
-	$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(OTHERFILE,$dat);
 }
@@ -3177,7 +3177,7 @@ function catalog(): void {
 	$dat['catalog_pageno']=h($page);
 	$dat['mode_catalog']=true;
 
-	$dat['csp_nonce'] = new CSP_Noce()->csp_nonce();
+	$dat['csp_nonce'] = (new CSP_Nonce())->csp_nonce();
 
 	htmloutput(CATALOGFILE,$dat);
 }

@@ -209,7 +209,7 @@
 	</div>
 	<script src="loadcookie.js?{{$ver}}"></script>
 	<script>
-		document.addEventListener('DOMContentLoaded',l,false);
+		document.addEventListener('DOMContentLoaded',()=>l(),false);
 	</script>
 	<div id="bottom"></div>
 	<div id="page_top"><a class="icon-angles-up-solid"></a></div>

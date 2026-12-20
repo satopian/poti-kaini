@@ -1,6 +1,6 @@
 <?php
 /*
-  * POTI-board EVO v6.77.1 lot.20250530
+  * POTI-board EVO v8.01.3 lot.20261220
   * by POTI-board redevelopment team >> https://paintbbs.sakura.ne.jp/poti/
   *
   * POTI-board EVO の設定ファイルです。
@@ -518,6 +518,37 @@ define("CHECK_PASSWORD_INPUT_ERROR_COUNT", "0");
 // する: 1 にすると、JavaScriptを無効にしているクライアントからの投稿は拒絶されます。
 // また、common.js が対応バージョンでない場合も拒絶されます。
 define("REJECT_WITHOUT_JAVASCRIPT", "1"); 
+
+//CSP nonceを使用してインラインのJavascriptの実行を制限する
+// する:1 しない: 0
+
+define("USE_CSPNONCE", "0"); 
+
+// 注意:安全性を高めるための設定ですが、する: trueに設定するとテンプレートのJavascriptが動作しなくなる可能性があります。
+// またCDNやGoogle Analyticsなど外部サイトのJavascriptを使用する場合は以下の設定でそのドメインを許可する必要があります。
+
+// 外部サービスのスクリプトを使うとき(Googleアナリティクス、広告、CDNなど)
+
+// する:1に設定すると
+// セキュリティのため、外部サイトのスクリプトの実行をブロックします。
+// GoogleアナリティクスやCDNなど、外部サイトのスクリプトを使うときは、
+// 「https://ドメイン名」の形式で「許可リスト」に記述してください。
+
+// 許可リスト
+// カンマ区切りで複数指定可
+
+$csp_allow_hosts = [
+	'https://www.googletagmanager.com',
+	// 'https://www.google-analytics.com',
+	// 'https://cdn.jsdelivr.net/',
+];
+
+//テンプレートを改造する方は
+
+//CSP nonceを有効にした時のテンプレートの記述方法
+//https://github.com/satopian/poti-kaini/tree/master/README_CSP_nonce.md
+//をご一読ください。
+
 
 /*v7テンプレート互換設定*/
 
