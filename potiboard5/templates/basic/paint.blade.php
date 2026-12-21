@@ -80,6 +80,7 @@
 	<link rel="stylesheet" href="chickenpaint/css/chickenpaint.css?{{$parameter_day}}&{{$ver}}">
 
 	@else
+	@if($useneo)
 	<!-- NEOを使う -->
 	<script>
 		document.paintBBSCallback = function (str) {
@@ -91,7 +92,6 @@
 		}
 		}
 	</script>
-	@if($useneo)
 	<link rel="stylesheet" href="./lib/pickr/themes/monolith.min.css?{{$parameter_day}}&{{$ver}}"/>
 	<script src="./lib/pickr/pickr.min.js?{{$parameter_day}}&{{$ver}}"></script>
 	<link rel="stylesheet" href="neo.css?{{$parameter_day}}&{{$ver}}">
