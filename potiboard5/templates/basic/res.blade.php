@@ -20,13 +20,7 @@
 	@endif
 	{{-- ENDSNS --}}
 	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
-	<link rel="stylesheet" href="{{$skindir}}basic.css?{{$ver}}">
-	<link rel="stylesheet" href="{{$skindir}}icomoon/style.css">
-	<link rel="preload" as="script" href="lib/{{$jquery}}">
-	<link rel="stylesheet" href="lib/lightbox/css/lightbox.min.css">
-	<link rel="preload" as="script" href="lib/lightbox/js/lightbox.min.js">
-	<link rel="preload" as="script" href="{{$skindir}}js/basic_common.js?{{$ver}}">
-	<link rel="preload" as="script" href="loadcookie.js?{{$ver}}">
+	@include('parts.head_preload_css_js')
 	<style id="for_mobile"></style>
 
 	<title>[{{$oya[0][0]['no']}}] {{$oya[0][0]['sub']}} by {{$oya[0][0]['name']}} - {{$title}}</title>
@@ -318,9 +312,7 @@
 	</script>
 	<div id="bottom"></div>
 	<div id="page_top"><a class="icon-angles-up-solid"></a></div>
-	<script src="lib/{{$jquery}}"></script>
-	<script src="lib/lightbox/js/lightbox.min.js"></script>
-	<script src="{{$skindir}}js/basic_common.js?{{$ver}}"></script>
+	@include('parts.footer_js')
 </body>
 
 </html>

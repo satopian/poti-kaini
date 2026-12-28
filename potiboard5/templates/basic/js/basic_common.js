@@ -188,8 +188,8 @@ document.querySelectorAll("[data-submit-link]").forEach((data_submit_link) => {
 
     e.preventDefault(); // フォームのデフォルトの送信を防ぐ
 
-   //ブラウザ自動化ツールを拒絶
-   if (isAutomaticBrowser()) {
+    //ブラウザ自動化ツールを拒絶
+    if (isAutomaticBrowser()) {
       alert(en ? "The post has been rejected." : "拒絶されました。");
       return;
     }
@@ -703,20 +703,4 @@ class petitNoteImagePreview {
 }
 document.addEventListener("DOMContentLoaded", () => {
   new petitNoteImagePreview();
-});
-// @ts-ignore
-jQuery(function () {
-  //Lightbox
-  // @ts-ignore
-  if (typeof lightbox !== "undefined") {
-    // @ts-ignore
-    lightbox.option({
-      alwaysShowNavOnTouchDevices: true,
-      disableScrolling: true,
-      fadeDuration: 0,
-      resizeDuration: 500,
-      imageFadeDuration: 500,
-      wrapAround: true,
-    });
-  }
 });
